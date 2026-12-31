@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="application.LocationsController" spacing="15">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Gestion des Locations" styleClass="titre"/>
+
+    <!-- Formulaire : FlowPane passe à la ligne si la fenêtre est étroite -->
+    <VBox spacing="12" styleClass="carte">
+        <FlowPane hgap="12" vgap="10">
+            <VBox spacing="4">
+                <Label text="Cliente"/>
+                <ComboBox fx:id="clienteBox" prefWidth="220"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Caftan disponible"/>
+                <ComboBox fx:id="caftanBox" prefWidth="260"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Date début"/>
+                <DatePicker fx:id="debutPicker"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Date retour"/>
+                <DatePicker fx:id="retourPicker"/>
+            </VBox>
+        </FlowPane>
+        <Label fx:id="totalLabel" styleClass="sous-titre"/>
+        <HBox spacing="10">
+            <Button fx:id="validerButton" onAction="#valider" styleClass="principal"/>
+            <Button text="Annuler / Vider" onAction="#vider"/>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="10" styleClass="carte" VBox.vgrow="ALWAYS">
+        <Label text="Locations en cours" styleClass="sous-titre"/>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCliente" text="Cliente"/>
+                <TableColumn fx:id="colCin" text="N° CIN"/>
+                <TableColumn fx:id="colCaftan" text="Caftan"/>
+                <TableColumn fx:id="colDebut" text="Début"/>
+                <TableColumn fx:id="colRetour" text="Retour"/>
+                <TableColumn fx:id="colTotal" text="Total (DH)"/>
+                <TableColumn fx:id="colCaution" text="Caution (DH)"/>
+                <TableColumn fx:id="colStatut" text="Statut"/>
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        </TableView>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Retour effectué" onAction="#retourner"/>
+            <Button text="Modifier" onAction="#modifier"/>
+            <Button text="Supprimer" onAction="#supprimer" styleClass="danger"/>
+        </HBox>
+    </VBox>
+</VBox>

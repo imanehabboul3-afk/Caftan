@@ -1,0 +1,43 @@
+/* Couleurs principales */
+.root { -fx-font-size: 13px; -fx-accent: #0EA5E9; }
+.fond { -fx-background-color: #F4F7FA; }
+
+/* Cartes blanches avec bordure légère */
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #DCE3EA;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+.titre { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0369A1; }
+.sous-titre { -fx-font-size: 15px; -fx-font-weight: bold; }
+.chiffre { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0EA5E9; }
+.erreur { -fx-text-fill: #DC2626; }
+
+/* Boutons */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #29A8DF;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #0369A1;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #E0F2FE; }
+.button.principal { -fx-background-color: #0EA5E9; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.principal:hover { -fx-background-color: #0284C7; }
+.button.danger { -fx-text-fill: #DC2626; -fx-border-color: #DC2626; }
+
+/* Menu latéral */
+.sidebar { -fx-background-color: #29A8DF; -fx-padding: 20 12; }
+.sidebar .label { -fx-text-fill: white; }
+.sidebar .logo { -fx-font-size: 21px; -fx-font-weight: bold; }
+.button.nav {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-alignment: center-left;
+}
+.button.nav:hover { -fx-background-color: #0284C7; }

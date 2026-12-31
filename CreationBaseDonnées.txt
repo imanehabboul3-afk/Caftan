@@ -1,0 +1,47 @@
+CREATE DATABASE IF NOT EXISTS caftan_royal CHARACTER SET utf8mb4;
+USE caftan_royal;
+
+-- Les comptes (inscription et connexion)
+CREATE TABLE IF NOT EXISTS utilisateur (
+    email VARCHAR(150) PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    mot_de_passe VARCHAR(100) NOT NULL
+);
+
+-- Les clientes (actif = 0 : supprimée, gardée pour l'historique)
+CREATE TABLE IF NOT EXISTS cliente (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20) NOT NULL,
+    cin VARCHAR(20) NOT NULL,
+    actif BOOLEAN NOT NULL
+);
+
+-- Les caftans
+CREATE TABLE IF NOT EXISTS caftan (
+    id INT PRIMARY KEY,
+    nom VARCHAR(150) NOT NULL,
+    couleur VARCHAR(50) NOT NULL,
+    taille VARCHAR(5) NOT NULL,
+    prix DOUBLE NOT NULL,
+    caution DOUBLE NOT NULL,
+    detail VARCHAR(255) NOT NULL,
+    disponible BOOLEAN NOT NULL,
+    actif BOOLEAN NOT NULL
+);
+
+-- Les locations (reliées à une cliente et à un caftan)
+CREATE TABLE IF NOT EXISTS location (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    caftan_id INT NOT NULL,
+    date_debut DATE NOT NULL,
+    date_retour DATE NOT NULL,
+    total DOUBLE NOT NULL,
+    caution DOUBLE NOT NULL,
+    terminee BOOLEAN NOT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES cliente(id),
+    FOREIGN KEY (caftan_id) REFERENCES caftan(id)
+);

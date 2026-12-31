@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="application.MainController" fx:id="racine" styleClass="fond">
+    <left>
+        <VBox spacing="8" styleClass="sidebar" prefWidth="210">
+            <Label text="CAFTAN ROYAL" styleClass="logo"/>
+            <Label fx:id="bonjourLabel" text="Bonjour, Admin"/>
+            <Separator/>
+            <Button text="Tableau de bord" onAction="#tableauDeBord" styleClass="nav" maxWidth="Infinity"/>
+            <Button text="Caftans" onAction="#caftans" styleClass="nav" maxWidth="Infinity"/>
+            <Button text="Clientes" onAction="#clientes" styleClass="nav" maxWidth="Infinity"/>
+            <Button text="Locations" onAction="#locations" styleClass="nav" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Déconnexion" onAction="#deconnexion" styleClass="nav" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+</BorderPane>

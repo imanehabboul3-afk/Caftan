@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="application.RegisterController" styleClass="fond">
+    <VBox spacing="10" styleClass="carte" maxWidth="380" maxHeight="-Infinity">
+        <Label text="CAFTAN ROYAL" styleClass="titre"/>
+        <Label text="Créer un compte"/>
+        <Label text="Nom"/>
+        <TextField fx:id="nomField"/>
+        <Label text="Prénom"/>
+        <TextField fx:id="prenomField"/>
+        <Label text="Email (Gmail)"/>
+        <TextField fx:id="emailField" promptText="exemple@gmail.com"/>
+        <Label text="Mot de passe"/>
+        <PasswordField fx:id="motDePasseField" promptText="6 caractères minimum"/>
+        <Button text="Créer mon compte" onAction="#creerCompte" defaultButton="true" styleClass="principal" maxWidth="Infinity"/>
+        <Button text="Retour à la connexion" onAction="#retour" maxWidth="Infinity"/>
+        <Label fx:id="messageLabel" styleClass="erreur" wrapText="true" minHeight="36"/>
+    </VBox>
+</StackPane>
